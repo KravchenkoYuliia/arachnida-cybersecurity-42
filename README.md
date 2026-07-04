@@ -14,8 +14,8 @@ python3 spider.py -r -l <number from 1 to 10> -p <path> <URL>
 ```
 Example:
 ```
-python3 spider.py https://cats.com
-python3 spider.py -r -l 2 -p ./images/ https://www.nationalgeographic.com/
+python3 spider/spider.py https://cats.com
+python3 spider/spider.py -r -l 2 -p ./images/ https://www.nationalgeographic.com/
 ```
 -r: recursively  
 -l: max depth level of the recursion  
@@ -31,12 +31,12 @@ The Exchangeable Image File Format (EXIF) is a standard that specifies how metad
 
 Usage:
 ```
-python3 scorpion.py <image1> <image2> ...
+python3 scorpion/scorpion.py <image1> <image2> ...
 ```
 
 Example:
 ```
-python3 scorpion.py assets/robot.jpeg assets/palm-tree.jpg assets/speed-1.jpg
+python3 scorpion/scorpion.py assets/robot.jpeg assets/palm-tree.jpg assets/speed-1.jpg
 ```
 
 ## Bonus part
@@ -47,12 +47,12 @@ Add options to modify or delete EXIF information
 
 Usage
 ```
-python3 scorpion_bonus.py <image> -m <TAG> <new value>
-python3 scorpion_bonus.py <image> -d <TAG>
+python3 scorpion/scorpion_bonus.py <image> -m <TAG> <new value>
+python3 scorpion/scorpion_bonus.py <image> -d <TAG>
 ```
 Example:
 ```
-python3 scorpion_bonus.py assets/robot.jpeg -m "Model" "iPhone 14"
-python3 scorpion_bonus.py assets/robot.jpeg -d "Model"
+python3 scorpion/scorpion_bonus.py assets/robot.jpeg -m "Model" "iPhone 14"
+python3 scorpion/scorpion_bonus.py assets/robot.jpeg -d "Model"
 ```
 - double quotes are mandatory for key and value after the option

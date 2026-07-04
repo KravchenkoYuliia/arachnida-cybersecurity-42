@@ -59,28 +59,28 @@ def print_general_exif( exif_data ):
 
     for tag_id in exif_data:
 
-        # get the tag name, instead of human unreadable tag id
         tag = TAGS.get( tag_id, tag_id )
         data = exif_data.get( tag_id )
-        # decode bytes
+
         if isinstance( data, bytes ):
             data = data.decode()
+
         print( f"{tag:25}: {data}" )
 
 
 def print_gps_exif( exif_data ):
     
-    gps_info = exif_data.get_ifd( 0x8825 ) # IFD 0x8825 is the GPS IFD
+    gps_info = exif_data.get_ifd( 0x8825 )
     for tag_id, value in gps_info.items():
         tag = GPSTAGS.get( tag_id, tag_id )
         print( f"{tag:25}: {value}" )
-
 
     if gps_info:
         latitude = dms_to_decimal( gps_info.get(2), gps_info.get(1) )
         longitude = dms_to_decimal( gps_info.get(4), gps_info.get(3) )
         location = ( latitude, longitude )
         print( f"{'Location':25}: {location}" )
+
 
 def print_exif( arg ):
 
@@ -104,7 +104,6 @@ def main():
     for i, arg in enumerate( args ):
         print( f"{BOLD}{UNDERLINE}{YELLOW}Image {i + 1}{RESET}" )
         print_exif( arg )
-        
 
 
 if __name__=="__main__":
